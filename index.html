@@ -140,6 +140,7 @@ button,select{font:inherit;min-height:42px;padding:.42rem .68rem;border-radius:.
 .playbook-feedback p{margin:0 0 .65rem;font-size:.95rem;line-height:1.45}
 .playbook-feedback a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem .8rem;border-radius:.5rem;background:#240085;color:white;font-weight:650;text-decoration:none}
 .playbook-feedback a:hover{background:#391676}.playbook-feedback a:focus-visible{outline:2px solid #6746b2;outline-offset:3px}
+.playbook-feedback a{background:transparent;color:#321b69;min-height:44px;padding:.2rem 0;text-decoration:underline;text-underline-offset:.18em}.playbook-feedback a:hover{background:transparent;color:#150944}
 </style></head>
 <body>
 <header><div class="wrap mast"><div><p class="eyebrow">Change Management with AI</p><h1>My Learning Playbook</h1></div>
@@ -385,9 +386,9 @@ function render(){
   c.title='Discover ESCP online certificates';place(c,[8.0151, 90.1681, 47.405, 5.7144]);artboard.append(c);
   const feedbackCard=document.createElement('section'),feedbackTitle=document.createElement('h3'),feedbackText=document.createElement('p'),feedbackEmail=document.createElement('a');
   feedbackCard.className='playbook-feedback';feedbackCard.setAttribute('aria-labelledby','playbook-feedback-title');
-  feedbackTitle.id='playbook-feedback-title';feedbackTitle.textContent='What do you think about this Learning Playbook?';
-  feedbackText.textContent='I’d love to hear what worked well and what we could improve.';
-  feedbackEmail.textContent='Email Lan-Anh PHAM VU';feedbackEmail.href='mailto:lphamvu@escp.eu?subject=Change%20Management%20with%20AI%20Learning%20Playbook%20feedback';
+  feedbackTitle.id='playbook-feedback-title';feedbackTitle.textContent='Lan-Anh PHAM VU';
+  feedbackText.textContent='Digital Learning and EdTech Officer';
+  feedbackEmail.textContent='lphamvu@escp.eu';feedbackEmail.href='mailto:lphamvu@escp.eu?subject=Change%20Management%20with%20AI%20Learning%20Playbook%20feedback';
   feedbackCard.append(feedbackTitle,feedbackText,feedbackEmail);page.append(feedbackCard);
 
  }
