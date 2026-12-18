@@ -1,15 +1,433 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Change Management with AI | ESCP Learning Playbook</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Management with AI | Learning Flipbook</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f3fb;color:#221648;font:17px/1.53 Arial,sans-serif}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#150944;color:white;padding:16px 5%;font-size:15px}header strong{margin-right:auto;font-size:19px}button,select{font:inherit;font-size:15px;cursor:pointer;background:white;border:1px solid #d6cfe8;color:#240085;padding:10px 14px;border-radius:7px;max-width:100%}button:hover,button:focus-visible,select:hover{background:#ffdf89}button:disabled{opacity:.4}main{max-width:860px;margin:20px auto;padding:0 16px}nav,footer{justify-content:space-between;margin:16px 0}select{flex:1;min-width:135px}article{padding:clamp(22px,5vw,56px);background:white;box-shadow:0 9px 36px #24008513;border-radius:6px;border-top:5px solid #240085;animation:open .24s ease-out}h1{font-size:clamp(31px,5vw,48px);letter-spacing:-.036em;line-height:1.07;color:#240085;margin:20px 0 32px}h2,small{font-size:14px;color:#823955;font-weight:bold;letter-spacing:.04em}h2{margin:28px 0 8px}p{margin:10px 0 16px}label{display:block;color:#240085;font-size:19px;font-weight:bold}textarea{display:block;width:100%;margin:12px 0 4px;resize:vertical;min-height:110px;border:1px solid #bfb4da;background:#faf9ff;padding:14px;font:inherit;border-radius:5px}aside{font-size:13px;color:#625775}.cover{background:linear-gradient(125deg,#150944,#240085 60%,#773350);color:white;min-height:490px;padding-top:68px}.cover h1{font-size:clamp(44px,8vw,78px);color:white;max-width:620px}.cover small,.cover h2{color:#f4cd61}.cover p{max-width:500px}.primary{background:#240085;color:white}.primary:hover,.primary:focus{color:#150944}#paper{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}progress{width:100%;height:6px;accent-color:#240085;display:block}@keyframes open{from{opacity:.5;transform:translateX(6px)}}@media(max-width:600px){header strong{width:100%}header{gap:7px}nav select{flex-basis:100%}main{padding:0 10px}button{padding:10px}article{padding:22px}body{font-size:16px}}@media(prefers-reduced-motion:reduce){article{animation:none}}@media print{body{background:white}header,main{display:none}#paper{display:block}article{break-before:page;box-shadow:none;padding:20px;animation:none}article:first-child{break-before:auto}.cover,.cover h1,.cover small,.cover h2{background:white;color:#240085}pre{white-space:pre-wrap}}
-</style>
-<header><strong>ESCP Executive Education</strong><button id="marks">Bookmarks</button><button id="pdf">Print / Save PDF</button></header>
-<main><nav><select aria-label="Go to chapter" id="toc"></select><button id="star">☆ Bookmark</button></nav><progress id="bar"></progress><div id="view"></div><footer><button id="prev">Previous</button><span id="num" aria-live="polite"></span><button class="primary" id="next">Next</button></footer></main><div id="paper"></div>
+:root{color-scheme:light;--ink:#221648;--muted:#615777;--purple:#240085;--plum:#150944;--accent:#f4cd61;--line:#e4dff0;--paper:#f6f3fb}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.45 system-ui,sans-serif}
+.wrap{width:min(1190px,calc(100% - 2rem));margin:auto}header{color:#fff;background:var(--plum);border-top:4px solid var(--accent);padding:1rem 0}.mast{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;flex-wrap:wrap}
+.eyebrow{font-size:.875rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:#eacb72;margin:0 0 .28rem}h1{font-size:clamp(1.35rem,4vw,2rem);line-height:1.13;margin:0;font-weight:730;letter-spacing:-.03em}.top-tools,.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+button,select{font:inherit;min-height:42px;padding:.42rem .68rem;border-radius:.5rem;border:1px solid #cfc5e4;color:var(--purple);background:#fff;cursor:pointer}button:hover,select:hover{background:#eee8fa}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #6746b2;outline-offset:3px}header button:focus-visible{outline-color:var(--accent)}
+.cta{background:#f4d36f;color:#29194c;border-color:#f4d36f;font-weight:700}.cta:hover{background:#ffe5a0}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.2rem;margin:1.15rem auto 1.8rem;align-items:start}
+.rail{background:#fff;border:1px solid var(--line);border-radius:.85rem;padding:.75rem}.rail summary{font-weight:750;cursor:pointer;padding:.1rem .25rem .4rem}.rail nav{display:grid;gap:.3rem;margin-top:.25rem}.rail button{text-align:left;font-size:.92rem}.rail button[aria-current="true"]{font-weight:740;background:#eee7fc;border-color:#a489d0}.rail small{display:block;color:var(--muted);padding:.6rem .25rem .2rem;font-size:.86rem}
+.reader{min-width:0}.toolbar{background:white;border:1px solid var(--line);border-radius:.85rem .85rem 0 0;padding:.6rem .75rem;display:flex;justify-content:space-between;gap:.35rem .7rem;align-items:center;flex-wrap:wrap}
+.bookmark[aria-pressed="true"]{background:#fff2c7;color:#382556;border-color:#c3a34e}.page-count{font-weight:750;color:#321b69;white-space:nowrap;min-width:4.7rem;text-align:center}.select{width:9rem;max-width:100%}.status{background:#fff;padding:.4rem .8rem .55rem;border:1px solid var(--line);border-top:0;border-radius:0 0 .85rem .85rem;color:var(--muted);font-size:.9rem;margin:0}
+.stage{background:radial-gradient(ellipse at 50% 20%,#443271,#281b4e 63%,#1d1437);border:1px solid #211443;border-radius:1rem;overflow:hidden;margin-top:.75rem;padding:.85rem;box-shadow:0 9px 26px #25185824}
+.viewport{overflow:auto;perspective:1600px;padding:.3rem .2rem .65rem;touch-action:pan-y}.viewport.is-zoom{touch-action:auto}
+.page{position:relative;width:min(100%,max(445px,calc((100svh - 220px) * .707)),660px);margin:auto;container-type:inline-size;background:#fff;isolation:isolate;box-shadow:0 3px 4px #09031778,3px 4px #c5bed4,6px 6px #9f92b5,8px 11px 20px #0f092c90}
+.page.zoom{width:750px}.art{width:100%;height:auto;display:block}.entry{position:absolute;background:transparent;color:#172848;border:0;border-radius:2px;padding:0 .24em;line-height:1.28;font-family:system-ui,sans-serif;font-size:clamp(11px,2.2cqw,17px);box-shadow:none;resize:none;z-index:1}.entry:hover{background:#ffffff33}.entry:focus,.entry:focus-visible{background:#fffdf1f5;outline:2px solid #5b3baa;outline-offset:0}.entry:focus::placeholder{color:#5d5271}.entry::placeholder{color:#514461;opacity:1}.entry:placeholder-shown:not(:focus){background:#ffffff35;box-shadow:inset 0 0 0 1px #7255a066}
+.reflection-note{position:absolute;margin:0;color:#43395a;font-size:clamp(10px,2.4cqw,13px);line-height:1.12;z-index:2;pointer-events:none}
+.reflection-note span{display:block}
+.reflection-note-main{position:static;margin:0;padding:.58rem 8.33% .7rem;border-top:1px solid #ece6f3;background:#fbf9ff;font-size:.81rem;line-height:1.35}
+.page-art{position:relative}
+#zoom[hidden]{display:none}
+.page.responsive-capstone,.page.responsive-capstone.zoom{width:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+.responsive-capstone .page-art{overflow:hidden}
+.capstone-brand{display:flex;align-items:center;gap:.8rem;padding:.65rem .85rem;color:white;background:#240085}
+.capstone-logo{display:block;width:116px;height:34px;position:relative;overflow:hidden;flex:none}
+.capstone-logo img{position:absolute;width:480px;max-width:none;left:-26px;top:-14px}
+.capstone-kicker{display:block;color:#fff4ce;font-size:.73rem;font-weight:700;line-height:1.35;letter-spacing:.07em;text-transform:uppercase}
+.capstone-body{padding:1rem clamp(.7rem,4vw,1.35rem) 1.15rem;display:grid;gap:.8rem}
+.capstone-body h3{margin:0;color:#1b2143;font-size:clamp(1.38rem,5vw,1.8rem);line-height:1.15}
+.capstone-intro{margin:0 0 .1rem;color:#524969;font-size:.95rem}
+.capstone-card{min-width:0;padding:.85rem;border:1px solid #ded5ee;border-radius:.75rem;background:#fbf9ff}
+.capstone-card:last-child{background:#fffae7;border-color:#e5d8a1}
+.capstone-label{display:flex;align-items:baseline;gap:.5rem;color:#24144b;font-size:1rem;font-weight:750;line-height:1.3}
+.capstone-number{color:#5d3984;font-size:.8rem;font-variant-numeric:tabular-nums}
+.capstone-question{margin:.5rem 0 .65rem;color:#302843;font-size:1rem;line-height:1.48}
+.capstone-answer{display:block;width:100%;min-height:96px;resize:vertical;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.45;color:#1b2143;padding:.55rem .65rem;border:1px solid #8a759f;border-radius:.45rem;background:#fff;scroll-margin-top:9rem}
+.capstone-answer:focus{outline:2px solid #5b3baa;outline-offset:1px}
+.capstone-answer::placeholder{color:#645874}
+.capstone-note{margin:.5rem 0 0;color:#493b5e;font-size:.82rem;line-height:1.4}
+@media(min-width:821px){
+ .page.responsive-capstone,.page.responsive-capstone.zoom{width:min(100%,850px)}
+ .capstone-brand{padding:.8rem 1.4rem}
+ .capstone-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.4rem}
+ .capstone-body h3,.capstone-intro,.capstone-card:last-child{grid-column:1/-1}
+ .capstone-body h3{font-size:clamp(1.65rem,3vw,2.1rem)}
+ .capstone-card{display:flex;flex-direction:column;padding:1rem}
+ .capstone-question{flex:1}
+ .capstone-answer{min-height:112px}
+}
+.jump{color:transparent;position:absolute;z-index:1;border-radius:2px}.jump:hover,.jump:focus-visible{outline:2px solid #6746b2;outline-offset:1px;background:#a088d020}
+.turn-layer{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;transform-style:preserve-3d;will-change:transform;backface-visibility:hidden;box-shadow:0 5px 16px #21113f30}.turn-layer img{width:100%;height:100%;display:block}.turn-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 58%,#46315c55);pointer-events:none}
+.help{margin:.65rem .15rem 0;color:var(--muted);font-size:.9rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:.7rem}.rail nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.wrap{width:calc(100% - .8rem)}.stage{padding:.35rem}.toolbar{padding:.48rem}.page{width:100%}.page.zoom{width:650px}.entry{font-size:clamp(9px,2.55cqw,16px)}.status{font-size:.86rem}.select{width:6.25rem}}
+
+.dock{position:sticky;top:0;z-index:10;background:#fbf9ff;border:1px solid var(--line);border-top:0;border-radius:0 0 .85rem .85rem;padding:.54rem .72rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;box-shadow:0 4px 10px #2216480b}.dock .status{border:0;background:transparent;padding:0;flex:1;min-width:12rem}.dock .row{gap:.42rem}.savebtn{background:var(--purple);border-color:var(--purple);color:white;font-weight:720}.savebtn:hover{background:#391297}.savebtn:disabled{background:#f7f3ff;color:#5a5070;border-color:#cfc5e4;opacity:1}
+@media(max-width:540px){.dock .status{min-width:100%}.dock .row{flex-wrap:nowrap}.dock button{font-size:.89rem}}
+@media(max-width:540px){.dock .row{flex-wrap:wrap}}
+.chapter-label{font-size:clamp(1rem,2vw,1.28rem);margin:.8rem 0 0;color:var(--ink);scroll-margin-top:68px}.chapter-label:focus{outline:none}
+.toolbar .select{width:min(380px,100%);min-width:0}.toolbar .row{max-width:100%}
+.chapter-footer{display:grid;grid-template-columns:1fr auto 1fr;gap:.45rem;align-items:center;margin-top:.85rem}.chapter-footer button{font-weight:690;min-height:44px}.chapter-footer #prev{justify-self:start;background:#f0eafa}.chapter-footer #next{justify-self:end;background:var(--purple);color:white}.chapter-footer #next:hover{background:#3e1697}.chapter-footer .page-count{font-size:.875rem;min-width:0;font-weight:600}
+@media(max-width:540px){.toolbar .row{width:100%}.toolbar .select{flex:1 1 100%;width:100%}.chapter-footer{grid-template-columns:1fr 1fr;grid-template-areas:'pg pg' 'prev next'}.chapter-footer .page-count{grid-area:pg}.chapter-footer #prev{grid-area:prev;justify-self:stretch}.chapter-footer #next{grid-area:next;justify-self:stretch}.chapter-footer button{font-size:.83rem;padding:.4rem .3rem}}
+
+.rail button[aria-current="page"]{font-weight:740;background:#eee7fc;border-color:#a489d0}
+.rail .module-group>summary{border:1px solid #cfc5e4;border-radius:.5rem;padding:.54rem .52rem;color:var(--purple);background:#fff;font-size:.92rem;font-weight:650;line-height:1.28;overflow-wrap:anywhere;min-height:42px}
+.rail .module-group>summary:hover,.rail .module-group.current-module>summary{background:#eee7fc;border-color:#a489d0}
+.chapter-links{display:grid;gap:.22rem;margin:.3rem 0 .4rem .5rem;padding-left:.43rem;border-left:1px solid #d5c6e7}
+.rail .chapter-links button{font-size:.83rem;padding:.4rem .46rem;overflow-wrap:anywhere;line-height:1.32}
+@media(min-width:821px){.rail{position:sticky;top:.7rem;max-height:calc(100dvh - 1.4rem);overflow:auto}}
+@media(max-width:820px){.rail nav{grid-template-columns:1fr}}
+
+.certificate-link{position:absolute;z-index:2;display:block;min-height:44px;text-decoration:none;color:transparent;border-radius:4px}.certificate-link:hover,.certificate-link:focus-visible{outline:2px solid #6840a4;outline-offset:1px;background:#a088d024}
+.turn-layer{overflow:visible;backface-visibility:visible;isolation:auto;box-shadow:none}.turn-layer:after{display:none}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:0 2px 2px 0}
+.flip-front{overflow:hidden;box-shadow:0 3px 20px #21113f44}
+.flip-front:after{content:"";position:absolute;inset:0;background:linear-gradient(var(--fold-angle),#20103a2e 0%,transparent 44%,#fff5 84%,#26103d40 100%);pointer-events:none}
+.flip-back{background:linear-gradient(var(--fold-angle),#d2cadf,#fcfaf8 45%,#fffaf5 80%,#e0d7e8);transform:rotateY(180deg);box-shadow:0 4px 10px #22103640}
+.page-turn-shadow{position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,transparent 4%,#1d1036 94%);pointer-events:none}
+#downloadPdf,#bookmark,#resume,#zoom,#saveReflection,#prev,#next{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
+#downloadPdf::before,#bookmark::before,#resume::before,#zoom::before,#saveReflection::before,#prev::before,#next::after{content:"";display:inline-block;width:1em;height:1em;flex:none;background:currentColor;mask:var(--tool-icon) center/contain no-repeat;-webkit-mask:var(--tool-icon) center/contain no-repeat}
+@media(prefers-reduced-motion:reduce){.turn-layer,.page-turn-shadow{display:none}}
+#downloadPdf{--tool-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%203H16L20%207V20H4V3H8%20M12%208V16%20M9%2013L12%2016L15%2013%22%2F%3E%3C%2Fsvg%3E")}
+#bookmark, #resume{--tool-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%204H18V21L12%2017L6%2021Z%22%2F%3E%3C%2Fsvg%3E")}
+#zoom{--tool-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%203H3V8%20M16%203H21V8%20M8%2021H3V16%20M16%2021H21V16%20M10%2012H14%20M12%2010V14%22%2F%3E%3C%2Fsvg%3E")}
+#saveReflection{--tool-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204H17L20%207V20H4Z%20M8%204V10H16V4%20M8%2020V14H16V20%22%2F%3E%3C%2Fsvg%3E")}
+#prev{--tool-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%2012H5%20M11%206L5%2012L11%2018%22%2F%3E%3C%2Fsvg%3E")}
+#next{--tool-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012H19%20M13%206L19%2012L13%2018%22%2F%3E%3C%2Fsvg%3E")}
+#zoom{display:inline-flex}.page-art>.art{aspect-ratio:1191/1685}.page.zoom{width:max(750px,100%)}.capstone-logo img{left:-26px;top:-14px}
+@media(max-width:540px){.page.zoom{width:650px}.entry:focus{font-size:16px}.page:not(.zoom) .entry[multiple]{font-size:12px}.page:not(.zoom) textarea.entry{font-size:13px}}
+</style></head>
+<body>
+<header><div class="wrap mast"><div><p class="eyebrow">Change Management with AI</p><h1>My Learning Playbook</h1></div>
+<div class="top-tools"><button id="resume" type="button" disabled>Go to bookmark</button><button id="downloadPdf" class="cta" type="button">Download saved learning (PDF)</button></div></div></header>
+<main class="wrap layout">
+<details class="rail" id="rail"><summary>Chapters</summary><nav id="sections" aria-label="Modules and chapters"></nav><small id="moduleHint">Open a module and choose a chapter.</small></details>
+<section class="reader" aria-label="Flipbook reader">
+<div class="toolbar">
+<div class="row"><button id="zoom" type="button">Enlarge</button><button id="bookmark" class="bookmark" type="button" aria-pressed="false">Bookmark</button></div></div>
+<div class="dock" aria-label="Reflection actions"><p class="status" id="status" role="status"></p><div class="row"><button id="saveReflection" class="savebtn" type="button">Save reflection</button></div></div><span class="sr-only" id="announce" aria-live="polite"></span>
+<h2 class="chapter-label" id="chapterLabel" tabindex="-1"></h2><div class="stage"><div class="viewport" id="viewport"><article class="page" id="page" aria-label="Current playbook page"></article></div></div>
+<nav class="chapter-footer" aria-label="Chapter navigation"><button id="prev" type="button">Previous chapter</button><output class="page-count" id="pageCount"></output><button id="next" type="button">Next chapter</button></nav><p class="help">Swipe or use your arrow keys to turn a page. Write directly in the original reflection boxes. Save reflection keeps a private copy in this browser. The PDF includes your saved answers and the takeaways from those chapters.</p></section>
+</main>
+<noscript><p class="wrap">Open this downloaded file in a browser with JavaScript enabled.</p></noscript>
+<script id="data" type="application/json">[{"title":"Cover","text":"Change Management with AI. Revisit the ideas behind each chapter, connect them to a change you are leading and keep a record of what you want to try next. Choose a team that could benefit from AI. As you read, consider whose daily work will change and how you will know whether the change is helping.","img":"page00.webp","fields":[],"jumps":[]},{"title":"Your learning journey","text":"Your learning journey. Monitoring change Emerging technologies Uncertainty Building an AI roadmap Overcoming resistance to change Capstone project","img":"page01.webp","fields":[{"key":"name","label":"Name","rect":[75.567,21.728,17.296,1.662],"multi":false},{"key":"dates","label":"Programme dates","rect":[84.131,24.34,10.411,1.662],"multi":false}],"jumps":[{"page":3,"label":"Monitoring change","rect":[5,29.673590504451035,90,10.8]},{"page":8,"label":"Emerging technologies","rect":[5,41.068249258160236,90,10.8]},{"page":12,"label":"Uncertainty","rect":[5,52.46290801186943,90,10.8]},{"page":15,"label":"Building an AI roadmap","rect":[5,63.85756676557863,90,10.8]},{"page":23,"label":"Overcoming resistance to change","rect":[5,75.25222551928783,90,10.8]},{"page":28,"label":"Capstone project","rect":[5,86.64688427299703,90,10.8]}]},{"title":"Explore","text":"Module 1 · Monitoring change   /   Chapter 1 Explore Key takeaways People experience a transformation through changes to their daily work. Ask which habits and assumptions the project will challenge. Lewin’s model helps explain how people leave old routines and establish new ones. Kotter’s eight steps help leaders organise support and sustain momentum. Which familiar routine will your team need to give up, and what would make that worthwhile?","img":"page02.webp","fields":[{"key":"reflection","label":"Which familiar routine will your team need to give up, and what would make that worthwhile?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Scope","text":"Module 1 · Monitoring change   /   Chapter 2 Scope Key takeaways A change in one team can affect another team’s workload. Trace those effects until you see how the organisation reinforces its existing habits. A small adjustment works when the rules still serve the goal. When the same problem keeps returning, examine the rules themselves. Which incentive or feedback loop could bring an old problem back?","img":"page03.webp","fields":[{"key":"reflection","label":"Which incentive or feedback loop could bring an old problem back?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Monitor","text":"Module 1 · Monitoring change   /   Chapter 3 Monitor Key takeaways Choose a behaviour that should predict a business result. Work with data specialists to check whether the relationship holds over time. Combine regular employee feedback with usage data. Agree with managers on which signals call for a change in the rollout. What would you measure next week to spot a problem before it affects results?","img":"page04.webp","fields":[{"key":"reflection","label":"What would you measure next week to spot a problem before it affects results?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Design and engage","text":"Module 1 · Monitoring change   /   Chapter 4 Design and engage Key takeaways State a testable assumption about adoption. For example, a shorter review process might make staff more willing to try an AI assistant. Introduce the smallest change that tests the assumption. Use actual behaviour to decide whether to continue, adjust or restart. What result would convince you to change the design of your pilot?","img":"page05.webp","fields":[{"key":"reflection","label":"What result would convince you to change the design of your pilot?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Anchor","text":"Module 1 · Monitoring change   /   Chapter 5 Anchor Key takeaways People keep using a new practice when they see how it improves performance and when the organisation rewards it. Use early wins to support deeper changes. Review how recruitment, promotion and development reinforce the habits you want to keep. Which performance review question would help the practice survive the pilot?","img":"page06.webp","fields":[{"key":"reflection","label":"Which performance review question would help the practice survive the pilot?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Foundations of emerging technologies","text":"Module 2 · Emerging technologies   /   Chapter 1 Foundations of emerging technologies Key takeaways An invention creates economic value when organisations find ways to use it. Researchers, firms and institutions all influence that process. Technologies can converge or displace existing methods. Look at how a new component changes the wider system and who benefits. Which partner would help turn a promising invention into a useful service?","img":"page07.webp","fields":[{"key":"reflection","label":"Which partner would help turn a promising invention into a useful service?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"From emergence to adoption","text":"Module 2 · Emerging technologies   /   Chapter 2 From emergence to adoption Key takeaways Early experimentation gives way to more stable designs as technologies mature. Different users adopt at different speeds and need different evidence. Public enthusiasm can rise faster than practical value. Check whether people keep using a tool once the novelty fades. What evidence would convince a cautious colleague to adopt this technology?","img":"page08.webp","fields":[{"key":"reflection","label":"What evidence would convince a cautious colleague to adopt this technology?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Technology ecosystems","text":"Module 2 · Emerging technologies   /   Chapter 3 Technology ecosystems Key takeaways Technology Readiness Levels range from 1 to 9. They describe the maturity of a component and leave questions about integration open. Research can take years to reach a market. Clusters of firms and research partners can shorten that journey by sharing knowledge and skills. Which dependency could delay deployment even if your component is ready?","img":"page09.webp","fields":[{"key":"reflection","label":"Which dependency could delay deployment even if your component is ready?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Managing emerging technologies","text":"Module 2 · Emerging technologies   /   Chapter 4 Managing emerging technologies Key takeaways A technology’s value depends on how a firm combines it with existing assets and skills. Competitors may have access to the same tool. When disruption threatens an existing business, compare the consequences of changing markets, redesigning the business model or exiting. What can your organisation offer that another buyer of the same tool cannot?","img":"page10.webp","fields":[{"key":"reflection","label":"What can your organisation offer that another buyer of the same tool cannot?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Sources of uncertainty","text":"Module 3 · Uncertainty   /   Chapter 1 Sources of uncertainty Key takeaways Risk involves outcomes whose probabilities we can estimate. Under uncertainty, we may struggle to identify the outcomes themselves. Separate uncertainty about what will happen from uncertainty about its effects and how to respond. Each calls for different information. Which part of your decision is hardest to judge, and who could help?","img":"page11.webp","fields":[{"key":"reflection","label":"Which part of your decision is hardest to judge, and who could help?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"How the brain reacts to uncertainty","text":"Module 3 · Uncertainty   /   Chapter 2 How the brain reacts to uncertainty Key takeaways Under pressure, people often rely on quick judgements. The way someone frames a decision can change how risky the options feel. Pause to name the assumption behind your first reaction. Describe the same situation from another perspective before you commit. How would your decision sound if you described possible gains instead of losses?","img":"page12.webp","fields":[{"key":"reflection","label":"How would your decision sound if you described possible gains instead of losses?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Strategic approaches to uncertainty","text":"Module 3 · Uncertainty   /   Chapter 3 Strategic approaches to uncertainty Video recap Scenario planning tests a strategy against several plausible futures. Dynamic capabilities help a team notice a shift, seize an opportunity and reorganise. Effectuation starts with the resources and relationships already available. Choose an experiment whose potential loss you can afford. What could you try now that would still teach you something if your forecast proved wrong?","img":"page13.webp","fields":[{"key":"reflection","label":"What could you try now that would still teach you something if your forecast proved wrong?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Goal setting","text":"Module 4 · Building an AI roadmap   /   Chapter 1 Goal setting Key takeaways Start with a business outcome such as shorter customer waiting times. Explain how better service could affect costs or willingness to pay. Look for frequent tasks where AI could make a measurable difference. Check whether your organisation has distinctive data or skills to support the idea. Which outcome will you measure before and after the pilot?","img":"page14.webp","fields":[{"key":"reflection","label":"Which outcome will you measure before and after the pilot?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Capabilities assessment","text":"Module 4 · Building an AI roadmap   /   Chapter 2 Capabilities assessment Key takeaways Compare what the proposed use case needs with the skills, infrastructure and resources you already have. Decide which gaps require internal development and where partners can help. Protect the capabilities that give you a lasting advantage. Which capability would be risky to outsource, and why?","img":"page15.webp","fields":[{"key":"reflection","label":"Which capability would be risky to outsource, and why?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Data strategy","text":"Module 4 · Building an AI roadmap   /   Chapter 3 Data strategy Key takeaways Trace the data your AI initiative needs from collection to use. Assign responsibility for quality, access, retention and disposal. Data cleaning and common definitions help teams interpret results consistently. Match the analysis to the decision a person needs to make. Where could an unreliable data field lead someone to make the wrong decision?","img":"page16.webp","fields":[{"key":"reflection","label":"Where could an unreliable data field lead someone to make the wrong decision?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Dual-track implementation","text":"Module 4 · Building an AI roadmap   /   Chapter 4 Dual-track implementation Key takeaways A focused automation pilot can demonstrate value quickly. Expanding it across teams requires shared infrastructure and people who can maintain it. Use pilot results to decide which capabilities deserve investment across the organisation. Identify what will break when usage grows. What would have to change if ten teams adopted your pilot next month?","img":"page17.webp","fields":[{"key":"reflection","label":"What would have to change if ten teams adopted your pilot next month?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Budgeting and funding","text":"Module 4 · Building an AI roadmap   /   Chapter 5 Budgeting and funding Key takeaways Tie each investment to a business goal and an expected benefit. Include the ongoing cost of operating the tool and helping people use it. Stage funding around evidence. A review point lets sponsors compare what the team has learned with the cost of the next phase. What evidence would justify the next round of funding?","img":"page18.webp","fields":[{"key":"reflection","label":"What evidence would justify the next round of funding?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Regulatory considerations","text":"Module 4 · Building an AI roadmap   /   Chapter 6 Regulatory considerations Key takeaways AI can affect people differently across groups and settings. Examine how data choices and model errors could create unfair outcomes. For decisions with serious consequences, define who reviews the output and how someone can challenge it. Document the reasoning behind those safeguards. Which decision needs human review, and who has authority to intervene?","img":"page19.webp","fields":[{"key":"reflection","label":"Which decision needs human review, and who has authority to intervene?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Driving change","text":"Module 4 · Building an AI roadmap   /   Chapter 7 Driving change Key takeaways Identify who gains from the tool and whose work becomes harder. Invite both groups to shape the rollout. Managers can make learning part of daily work by giving staff a real task to practise and time to discuss errors with colleagues. What could a manager demonstrate in the next team meeting?","img":"page20.webp","fields":[{"key":"reflection","label":"What could a manager demonstrate in the next team meeting?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Putting the AI roadmap together","text":"Module 4 · Building an AI roadmap   /   Chapter 8 Putting the AI roadmap together Key takeaways Connect each business goal to a use case, the data it needs and the people who will operate it. Identify gaps before committing to scale. Review funding and responsible use alongside adoption. Decide who will act if the pilot performs well technically but fails to improve work. Which missing decision would stop your roadmap from becoming operational?","img":"page21.webp","fields":[{"key":"reflection","label":"Which missing decision would stop your roadmap from becoming operational?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Uncertainty in technology transformation","text":"Module 5 · Overcoming resistance to change   /   Chapter 1 Uncertainty in technology transformation Key takeaways Technology can evolve faster than an organisation can respond. People may have to learn a tool while their roles are still changing. Identify where that gap is largest. Give people a clear near-term decision and explain which questions remain open. Where is the pace of change exceeding your team’s ability to adapt?","img":"page22.webp","fields":[{"key":"reflection","label":"Where is the pace of change exceeding your team’s ability to adapt?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Understanding and engaging resistance","text":"Module 5 · Overcoming resistance to change   /   Chapter 2 Understanding and engaging resistance Key takeaways Resistance can reveal risks that the project team has missed. Ask people what they expect to lose or what might become harder. Give affected employees a role in shaping the response. Show them which part of the plan changed because of their input. Which objection deserves a closer look before you expand the rollout?","img":"page23.webp","fields":[{"key":"reflection","label":"Which objection deserves a closer look before you expand the rollout?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Leading through uncertainty","text":"Module 5 · Overcoming resistance to change   /   Chapter 3 Leading through uncertainty Key takeaways Effective leadership depends on the situation. A team facing a deadline may need direction, while a team exploring a new problem may need room to experiment. Small, repeated actions build trust. Explain a decision, invite questions and return when you promised an update. What commitment can you make this week and visibly follow through on?","img":"page24.webp","fields":[{"key":"reflection","label":"What commitment can you make this week and visibly follow through on?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"Building organisational resilience","text":"Module 5 · Overcoming resistance to change   /   Chapter 4 Building organisational resilience Key takeaways Compare the speed of new demands with the time teams need to absorb them. A growing gap can signal that existing processes are too rigid. Short review cycles and rolling budgets let teams adjust as evidence changes. Give colleagues across functions a way to resolve dependencies together. Which approval or budget cycle would you shorten first?","img":"page25.webp","fields":[{"key":"reflection","label":"Which approval or budget cycle would you shorten first?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"A practitioner’s perspective","text":"Module 5 · Overcoming resistance to change   /   Chapter 5 A practitioner’s perspective Podcast recap In her conversation with Pamela Chin Foo, the interviewer asks why digital transformations fail and how leaders can respond to resistance. A digital service can look effortless to users while requiring substantial changes from the people who operate it. Include that work in your plan. Who will keep the service running, and what will they need to do differently?","img":"page26.webp","fields":[{"key":"reflection","label":"Who will keep the service running, and what will they need to do differently?","rect":[8.33,65.6,83.37,30.7],"multi":true}],"jumps":[{"page":2,"label":"Learning journey","rect":[87,1,9,7]}]},{"title":"My capstone project","text":"Capstone project","img":"page02.webp","fields":[{"key":"capstone-1","label":"The case for change","multi":true},{"key":"capstone-2","label":"Baseline and scope","multi":true},{"key":"capstone-3","label":"Governance and ownership","multi":true},{"key":"capstone-4","label":"People and adoption","multi":true},{"key":"capstone-5","label":"Roadmap and impact","multi":true},{"key":"capstone-6","label":"Submission checklist","multi":true},{"key":"capstone-7","label":"My next step","multi":true}],"jumps":[]},{"title":"Thank you","text":"CHANGE MANAGEMENT WITH AI\nThank you for\nchoosing ESCP.\nKEEP LEARNING WITH ESCP\nDiscover our online certificates →\nescp.eu\nYour programme ends.\nYour next chapter begins.\nThank you for the curiosity, experience and ideas\nyou brought to our learning community.\nKeep questioning. Keep experimenting.\nTurn what you have learned into lasting impact.\nWe wish you every success in what comes next.\n","img":"page28.webp","fields":[],"jumps":[]}]</script>
 <script>
-const data=[['Digital Certificate   /   Cohort 3','Change Management with AI','Choose a change you want to lead. Use the chapter questions to build your adoption plan, then review it against the Capstone checklist.','Select a chapter above or start with Explore.','','Learning playbook'],...[["Module 1 · Monitoring change   /   Chapter 1", "Explore", "People experience a transformation through changes to their daily work. Ask which habits and assumptions the project will challenge.", "Lewin’s model helps explain how people leave old routines and establish new ones. Kotter’s eight steps help leaders organise support and sustain momentum.", "Which familiar routine will your team need to give up, and what would make that worthwhile?", "Key takeaways"], ["Module 1 · Monitoring change   /   Chapter 2", "Scope", "A change in one team can affect another team’s workload. Trace those effects until you see how the organisation reinforces its existing habits.", "A small adjustment works when the rules still serve the goal. When the same problem keeps returning, examine the rules themselves.", "Which incentive or feedback loop could bring an old problem back?", "Key takeaways"], ["Module 1 · Monitoring change   /   Chapter 3", "Monitor", "Choose a behaviour that should predict a business result. Work with data specialists to check whether the relationship holds over time.", "Combine regular employee feedback with usage data. Agree with managers on which signals call for a change in the rollout.", "What would you measure next week to spot a problem before it affects results?", "Key takeaways"], ["Module 1 · Monitoring change   /   Chapter 4", "Design and engage", "State a testable assumption about adoption. For example, a shorter review process might make staff more willing to try an AI assistant.", "Introduce the smallest change that tests the assumption. Use actual behaviour to decide whether to continue, adjust or restart.", "What result would convince you to change the design of your pilot?", "Key takeaways"], ["Module 1 · Monitoring change   /   Chapter 5", "Anchor", "People keep using a new practice when they see how it improves performance and when the organisation rewards it.", "Use early wins to support deeper changes. Review how recruitment, promotion and development reinforce the habits you want to keep.", "Which performance review question would help the practice survive the pilot?", "Key takeaways"], ["Module 2 · Emerging technologies   /   Chapter 1", "Foundations of emerging technologies", "An invention creates economic value when organisations find ways to use it. Researchers, firms and institutions all influence that process.", "Technologies can converge or displace existing methods. Look at how a new component changes the wider system and who benefits.", "Which partner would help turn a promising invention into a useful service?", "Key takeaways"], ["Module 2 · Emerging technologies   /   Chapter 2", "From emergence to adoption", "Early experimentation gives way to more stable designs as technologies mature. Different users adopt at different speeds and need different evidence.", "Public enthusiasm can rise faster than practical value. Check whether people keep using a tool once the novelty fades.", "What evidence would convince a cautious colleague to adopt this technology?", "Key takeaways"], ["Module 2 · Emerging technologies   /   Chapter 3", "Technology ecosystems", "Technology Readiness Levels range from 1 to 9. They describe the maturity of a component and leave questions about integration open.", "Research can take years to reach a market. Clusters of firms and research partners can shorten that journey by sharing knowledge and skills.", "Which dependency could delay deployment even if your component is ready?", "Key takeaways"], ["Module 2 · Emerging technologies   /   Chapter 4", "Managing emerging technologies", "A technology’s value depends on how a firm combines it with existing assets and skills. Competitors may have access to the same tool.", "When disruption threatens an existing business, compare the consequences of changing markets, redesigning the business model or exiting.", "What can your organisation offer that another buyer of the same tool cannot?", "Key takeaways"], ["Module 3 · Uncertainty   /   Chapter 1", "Sources of uncertainty", "Risk involves outcomes whose probabilities we can estimate. Under uncertainty, we may struggle to identify the outcomes themselves.", "Separate uncertainty about what will happen from uncertainty about its effects and how to respond. Each calls for different information.", "Which part of your decision is hardest to judge, and who could help?", "Key takeaways"], ["Module 3 · Uncertainty   /   Chapter 2", "How the brain reacts to uncertainty", "Under pressure, people often rely on quick judgements. The way someone frames a decision can change how risky the options feel.", "Pause to name the assumption behind your first reaction. Describe the same situation from another perspective before you commit.", "How would your decision sound if you described possible gains instead of losses?", "Key takeaways"], ["Module 3 · Uncertainty   /   Chapter 3", "Strategic approaches to uncertainty", "Scenario planning tests a strategy against several plausible futures. Dynamic capabilities help a team notice a shift, seize an opportunity and reorganise.", "Effectuation starts with the resources and relationships already available. Choose an experiment whose potential loss you can afford.", "What could you try now that would still teach you something if your forecast proved wrong?", "Video recap"], ["Module 4 · Building an AI roadmap   /   Chapter 1", "Goal setting", "Start with a business outcome such as shorter customer waiting times. Explain how better service could affect costs or willingness to pay.", "Look for frequent tasks where AI could make a measurable difference. Check whether your organisation has distinctive data or skills to support the idea.", "Which outcome will you measure before and after the pilot?", "Key takeaways"], ["Module 4 · Building an AI roadmap   /   Chapter 2", "Capabilities assessment", "Compare what the proposed use case needs with the skills, infrastructure and resources you already have.", "Decide which gaps require internal development and where partners can help. Protect the capabilities that give you a lasting advantage.", "Which capability would be risky to outsource, and why?", "Key takeaways"], ["Module 4 · Building an AI roadmap   /   Chapter 3", "Data strategy", "Trace the data your AI initiative needs from collection to use. Assign responsibility for quality, access, retention and disposal.", "Data cleaning and common definitions help teams interpret results consistently. Match the analysis to the decision a person needs to make.", "Where could an unreliable data field lead someone to make the wrong decision?", "Key takeaways"], ["Module 4 · Building an AI roadmap   /   Chapter 4", "Dual-track implementation", "A focused automation pilot can demonstrate value quickly. Expanding it across teams requires shared infrastructure and people who can maintain it.", "Use pilot results to decide which capabilities deserve investment across the organisation. Identify what will break when usage grows.", "What would have to change if ten teams adopted your pilot next month?", "Key takeaways"], ["Module 4 · Building an AI roadmap   /   Chapter 5", "Budgeting and funding", "Tie each investment to a business goal and an expected benefit. Include the ongoing cost of operating the tool and helping people use it.", "Stage funding around evidence. A review point lets sponsors compare what the team has learned with the cost of the next phase.", "What evidence would justify the next round of funding?", "Key takeaways"], ["Module 4 · Building an AI roadmap   /   Chapter 6", "Regulatory considerations", "AI can affect people differently across groups and settings. Examine how data choices and model errors could create unfair outcomes.", "For decisions with serious consequences, define who reviews the output and how someone can challenge it. Document the reasoning behind those safeguards.", "Which decision needs human review, and who has authority to intervene?", "Key takeaways"], ["Module 4 · Building an AI roadmap   /   Chapter 7", "Driving change", "Identify who gains from the tool and whose work becomes harder. Invite both groups to shape the rollout.", "Managers can make learning part of daily work by giving staff a real task to practise and time to discuss errors with colleagues.", "What could a manager demonstrate in the next team meeting?", "Key takeaways"], ["Module 4 · Building an AI roadmap   /   Chapter 8", "Putting the AI roadmap together", "Connect each business goal to a use case, the data it needs and the people who will operate it. Identify gaps before committing to scale.", "Review funding and responsible use alongside adoption. Decide who will act if the pilot performs well technically but fails to improve work.", "Which missing decision would stop your roadmap from becoming operational?", "Key takeaways"], ["Module 5 · Overcoming resistance to change   /   Chapter 1", "Uncertainty in technology transformation", "Technology can evolve faster than an organisation can respond. People may have to learn a tool while their roles are still changing.", "Identify where that gap is largest. Give people a clear near-term decision and explain which questions remain open.", "Where is the pace of change exceeding your team’s ability to adapt?", "Key takeaways"], ["Module 5 · Overcoming resistance to change   /   Chapter 2", "Understanding and engaging resistance", "Resistance can reveal risks that the project team has missed. Ask people what they expect to lose or what might become harder.", "Give affected employees a role in shaping the response. Show them which part of the plan changed because of their input.", "Which objection deserves a closer look before you expand the rollout?", "Key takeaways"], ["Module 5 · Overcoming resistance to change   /   Chapter 3", "Leading through uncertainty", "Effective leadership depends on the situation. A team facing a deadline may need direction, while a team exploring a new problem may need room to experiment.", "Small, repeated actions build trust. Explain a decision, invite questions and return when you promised an update.", "What commitment can you make this week and visibly follow through on?", "Key takeaways"], ["Module 5 · Overcoming resistance to change   /   Chapter 4", "Building organisational resilience", "Compare the speed of new demands with the time teams need to absorb them. A growing gap can signal that existing processes are too rigid.", "Short review cycles and rolling budgets let teams adjust as evidence changes. Give colleagues across functions a way to resolve dependencies together.", "Which approval or budget cycle would you shorten first?", "Key takeaways"], ["Module 5 · Overcoming resistance to change   /   Chapter 5", "A practitioner’s perspective", "In her conversation with Pamela Chin Foo, the interviewer asks why digital transformations fail and how leaders can respond to resistance.", "A digital service can look effortless to users while requiring substantial changes from the people who operate it. Include that work in your plan.", "Who will keep the service running, and what will they need to do differently?", "Podcast recap"], ["Capstone   /   Part 1", "The case for change", "Choose a real organisation and an AI or data opportunity. Describe the business problem, who faces it and what successful adoption would look like.", "Use evidence to explain the starting point. Define the scope and make assumptions about capabilities, culture and constraints explicit.", "What behaviour would show that people have adopted your proposal?", "Project checklist"], ["Capstone   /   Part 2", "Adoption and governance", "Explain how the organisation will make decisions, resolve disagreements and move from an experiment to routine use. Identify who owns each step.", "Map stakeholders and tailor communication, training and incentives to each group. Show how managers will address resistance over time.", "Who will act if adoption stalls, and what support can they offer?", "Project checklist"], ["Capstone   /   Part 3", "Roadmap and submission", "Set milestones and decision points. Track delivery, adoption and business impact separately. Explain how you will test, scale and sustain the change.", "Submit an individual PDF of 5 to 10 pages, excluding the introduction, references and appendices. Use 12 pt Times New Roman with 1.5 spacing. Include your name, project title and submission date on the title page.", "Which result would justify expanding the project, and which would prompt a review?", "Project checklist"]]];
-const $=id=>document.getElementById(id),key='escp-cmai-v1';let db={},i=0,only=false;
-try{db=JSON.parse(localStorage.getItem(key))||{}}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{return false}}
-function page(n,print=false){let [l,t,a,b,q,h]=data[n],el=document.createElement('article');if(!n)el.className='cover';el.innerHTML='<small>'+l+'</small><h1>'+t+'</h1><h2>'+h+'</h2><p>'+a+'</p><p>'+b+'</p>';if(n){el.innerHTML+='<h2>Your reflection</h2><label for="answer">'+q+'</label>';let field=document.createElement(print?'pre':'textarea');el.append(field);if(print)field.textContent=db[n]||'';else{field.id='answer';field.value=db[n]||'';let hint=document.createElement('aside');hint.textContent='Your answers stay in this browser. Save a PDF to keep a copy.';el.append(hint);field.oninput=()=>{db[n]=field.value;hint.textContent=save()?'Saved in this browser.':'Storage unavailable. Save a PDF before leaving.'}}}return el}
-function show(n){i=Math.max(0,Math.min(data.length-1,n));if(!db['b'+i])only=false;$('toc').replaceChildren();data.forEach(([l,t],k)=>{if(!only||db['b'+k])$('toc').add(new Option((k?l.split(' ·')[0].split('   /')[0]+' / ':'')+t,k))});$('toc').value=i;$('marks').textContent=only?'All chapters':'Bookmarks ('+data.filter((_,k)=>db['b'+k]).length+')';$('star').textContent=db['b'+i]?'★ Saved':'☆ Bookmark';$('view').replaceChildren(page(i));$('num').textContent=(i+1)+' / '+data.length;$('prev').disabled=!i;$('next').textContent=i===data.length-1?'Cover':i?'Next':'Start reading';$('bar').max=data.length;$('bar').value=i+1;scrollTo(0,0)}
-$('toc').onchange=e=>show(+e.target.value);$('next').onclick=()=>show((i+1)%data.length);$('prev').onclick=()=>show(i-1);$('star').onclick=()=>{db['b'+i]=!db['b'+i];save();show(i)};$('marks').onclick=()=>{let k=data.findIndex((_,j)=>db['b'+j]);if(k<0)return alert('Use ☆ Bookmark to save a page first.');only=!only;show(only?k:i)};onbeforeprint=()=>$('paper').replaceChildren(...data.map((_,k)=>page(k,true)));$('pdf').onclick=()=>window.print();onkeydown=e=>{if(['TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};show(0)
-</script></html>
+'use strict';
+const pages=JSON.parse(document.getElementById('data').textContent);
+const key='escp-cmai-flipbook-v2';
+const $=id=>document.getElementById(id);
+const chapterNumbers=[null,null,[1,1],[1,2],[1,3],[1,4],[1,5],[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[4,8],[5,1],[5,2],[5,3],[5,4],[5,5],null,null];
+function titleFor(i){
+ const n=chapterNumbers[i];return (n?'M'+n[0]+' · Chapter '+n[1]+' · ':'')+pages[i].title;
+}
+const compactSidebar=window.matchMedia('(max-width:820px)');
+const sections=[[0,"Cover"],[1,"Learning journey"],[2,"1 · Monitoring change"],[7,"2 · Emerging technologies"],[11,"3 · Uncertainty"],[14,"4 · Building an AI roadmap"],[22,"5 · Overcoming resistance to change"],[27,"Capstone project"]];
+let notes={},drafts=Object.create(null),index=0,bookmark=null,storage=true,turn=null,touch=null,feedback='';
+try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old&&old.notes&&typeof old.notes==='object'){notes=old.notes;if(valid(old.index))index=old.index;if(valid(old.bookmark))bookmark=old.bookmark;}}catch{storage=false;}
+try{
+ if(!localStorage.getItem(key)){
+  const legacy=JSON.parse(localStorage.getItem('escp-cmai-v1')||'{}');
+  for(let i=1;i<=28;i++){
+   const to=i<=25?i+1:27;
+   if(legacy['b'+i]&&bookmark===null)bookmark=to;
+   if(typeof legacy[i]==='string'&&legacy[i].trim())notes[i<=25?(i+2)+'-reflection':'28-capstone-'+[1,3,5][i-26]]=legacy[i];
+  }
+ }
+}catch{}
+function valid(i){return Number.isInteger(i)&&i>=0&&i<pages.length;}
+function persist(snapshot=notes){
+ try{
+  // Preserve any rich reflection metadata from a previous build; this plain editor does not use it.
+  let previous=null;
+  try{previous=JSON.parse(localStorage.getItem(key)||'null');}catch{}
+  const preserved=previous?.richNotes&&typeof previous.richNotes==='object'?{richNotes:previous.richNotes}:{};
+  localStorage.setItem(key,JSON.stringify({notes:snapshot,index,bookmark,...preserved}));storage=true;return true;
+ }catch{storage=false;return false;}
+}
+const idFor=(i,f)=>(i+1)+'-'+f.key;
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const valueFor=(i,f)=>{const k=idFor(i,f);return own(drafts,k)?drafts[k]:typeof notes[k]==='string'?notes[k]:'';};
+function saveStatus(){
+ const fields=pages[index].fields, dirty=fields.some(f=>own(drafts,idFor(index,f)));
+ $('saveReflection').disabled=!dirty;
+ $('saveReflection').textContent=!dirty&&fields.some(f=>valueFor(index,f).trim())?'Saved':'Save reflection';
+ const message=feedback||(!storage?(dirty?'Could not save in this browser. Keep this tab open.':'This browser may not allow saving.'):(dirty?'Unsaved changes on this page.':fields.some(f=>valueFor(index,f).trim())?'Saved privately in this browser.':'Your reflections are private. Nothing is posted automatically.'));
+ if($('status').textContent!==message)$('status').textContent=message;
+}
+function saveCurrent(){
+ const keys=pages[index].fields.map(f=>idFor(index,f)).filter(k=>own(drafts,k));
+ if(!keys.length)return;
+ const snapshot={...notes};for(const k of keys){if(drafts[k])snapshot[k]=drafts[k];else delete snapshot[k];}
+ if(persist(snapshot)){notes=snapshot;for(const k of keys)delete drafts[k];feedback='Saved privately in this browser.';}
+ else feedback='Could not save in this browser. Keep this tab open.';
+ saveStatus();
+}
+function place(el,rect){[el.style.left,el.style.top,el.style.width,el.style.height]=rect.map(z=>z+'%');}
+function removeTurn(){if(turn){const old=turn;turn=null;old.nextElementSibling?.classList.contains('page-turn-shadow')&&old.nextElementSibling.remove();old.remove();}}
+function go(i){
+ if(!valid(i)||i===index)return;
+ const previous=pages[index],dir=Math.sign(i-index),previousWasCapstone=isCapstone();removeTurn();index=i;
+ feedback='';render();persist();saveStatus();$('viewport').scrollLeft=0;
+ if(previousWasCapstone||isCapstone()||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const layer=document.createElement('div'),front=document.createElement('div'),back=document.createElement('div'),print=document.createElement('img'),shadow=document.createElement('div');
+ layer.className='turn-layer';layer.setAttribute('aria-hidden','true');
+ front.className='flip-face flip-front';back.className='flip-face flip-back';shadow.className='page-turn-shadow';
+ front.style.setProperty('--fold-angle',dir>0?'to right':'to left');
+ back.style.setProperty('--fold-angle',dir>0?'to right':'to left');
+ print.alt='';print.src=previous.img;front.append(print);layer.append(front,back);
+ $('page').querySelector('.page-art').append(layer,shadow);turn=layer;
+ layer.style.transformOrigin=dir>0?'left center':'right center';
+ shadow.style.transformOrigin=layer.style.transformOrigin;
+ if(typeof layer.animate!=='function'){removeTurn();return;}
+ const duration=690,easing='cubic-bezier(.27,.12,.28,1)';
+ const anim=layer.animate([
+  {transform:'perspective(2100px) rotateY(0deg)'},
+  {transform:'perspective(2100px) rotateY('+(-37*dir)+'deg) scaleX(.985)',offset:.43},
+  {transform:'perspective(2100px) rotateY('+(-97*dir)+'deg) scaleX(.95)',opacity:1,offset:.83},
+  {transform:'perspective(2100px) rotateY('+(-126*dir)+'deg) scaleX(.93)',opacity:0}
+ ],{duration,easing,fill:'forwards'});
+ shadow.animate([
+   {transform:'scaleX(.04)',opacity:0},
+   {transform:'scaleX(.85)',opacity:.18,offset:.46},
+   {transform:'scaleX(1)',opacity:0}
+ ],{duration,easing,fill:'forwards'});
+ anim.onfinish=()=>{if(turn===layer)removeTurn();};anim.oncancel=anim.onfinish;
+}
+function isCapstone(){return pages[index].fields.some(f=>f.key==='capstone-1');}
+function controls(){
+ const fits=isCapstone(),zoomed=$('page').classList.contains('zoom');
+ $('viewport').classList.toggle('is-zoom',zoomed&&!fits);
+ $('zoom').hidden=fits;
+ $('zoom').disabled=fits;$('zoom').textContent=zoomed?'Fit page':'Enlarge';
+ $('zoom').title=zoomed&&!fits?'Page enlarged':'';
+ $('pageCount').textContent='Page '+(index+1)+' of '+pages.length;$('chapterLabel').textContent=titleFor(index);$('prev').disabled=index===0;$('next').disabled=index===pages.length-1;
+ $('resume').disabled=bookmark===null;$('resume').textContent=bookmark===null?'Go to bookmark':'Bookmark: page '+(bookmark+1);
+ $('bookmark').setAttribute('aria-pressed',String(bookmark===index));$('bookmark').textContent=bookmark===index?'Bookmarked':'Bookmark';
+ const selectedModule=chapterNumbers[index]?.[0];
+ for(const item of $('sections').querySelectorAll('[data-page-index]')){
+  if(Number(item.dataset.pageIndex)===index)item.setAttribute('aria-current','page');
+  else item.removeAttribute('aria-current');
+ }
+ for(const module of $('sections').querySelectorAll('[data-module]')){
+  const current=Number(module.dataset.module)===selectedModule;
+  module.classList.toggle('current-module',current);
+  if(current)module.open=true;
+ }
+}
+function node(tag,cls,content){
+ const el=document.createElement(tag);if(cls)el.className=cls;if(content)el.textContent=content;return el;
+}
+function bindAnswer(input,f){
+ const id=idFor(index,f);
+ input.placeholder='Type here';input.autocomplete='off';input.value=valueFor(index,f);
+ input.addEventListener('input',()=>{
+  feedback='';
+  if(input.value===(notes[id]||''))delete drafts[id];else drafts[id]=input.value;
+  saveStatus();
+ });
+}
+function renderResponsiveCapstone(page,entry){
+ const artboard=node('div','page-art'),brand=node('div','capstone-brand'),logo=node('span','capstone-logo'),img=node('img'),body=node('div','capstone-body');
+ img.src=entry.img;img.alt='ESCP';logo.append(img);
+ brand.append(logo,node('span','capstone-kicker','My Capstone Project'));
+ body.append(node('h3','','My adoption plan'),node('p','capstone-intro','Build a plan for adopting AI or data tools in a real organisation.'));
+ const prompts=["What behaviour would show that people have adopted your proposal?","Which constraints, skills and data shape the scope of your project?","Who will act if adoption stalls, and what support can they offer?","How will you involve affected colleagues and address resistance?","Which result would justify expanding the project, and which would prompt a review?","What still needs work before you submit? Submit an individual PDF of 5 to 10 pages, excluding the introduction, references and appendices. Use 12 pt Times New Roman with 1.5 spacing. Include your name, project title and submission date on the title page.","What will you do next, with whom and by when?"];
+ for(const [i,f] of entry.fields.entries()){
+  const id=idFor(index,f),card=node('div','capstone-card'),label=node('label','capstone-label'),question=node('p','capstone-question',prompts[i]),answer=node('textarea','capstone-answer'),hint=node('p','capstone-note');
+  answer.id='answer-'+id;label.htmlFor=answer.id;
+  if(i<6)label.append(node('span','capstone-number',String(i+1).padStart(2,'0')));
+  label.append(f.label);
+  question.id='question-'+id;hint.id='reflection-note-'+id;
+  hint.append('No word limit. Select ',node('strong','','Save reflection'),' to download your answer as a PDF later.');
+  answer.setAttribute('aria-describedby',question.id+' '+hint.id);
+  bindAnswer(answer,f);card.append(label,question,answer,hint);body.append(card);
+ }
+ artboard.append(brand,body);page.replaceChildren(artboard);
+}
+function announcePage(){
+ $('announce').textContent='Page '+(index+1)+' of '+pages.length+': '+titleFor(index);controls();
+}
+function render(){
+ const capstone=isCapstone(),frame=$('page');
+ frame.classList.toggle('responsive-capstone',capstone);
+ if(capstone){
+  frame.setAttribute('aria-label','Page '+(index+1)+': '+pages[index].title);
+  renderResponsiveCapstone(frame,pages[index]);announcePage();return;
+ }
+ const entry=pages[index],page=$('page'),img=document.createElement('img'),accessible=document.createElement('p');img.className='art';img.src=entry.img;img.width=1191;img.height=1685;img.alt='';
+ accessible.className='sr-only';accessible.textContent=entry.text;
+ page.setAttribute('aria-label','Page '+(index+1)+': '+entry.title);
+ const artboard=document.createElement('div');artboard.className='page-art';artboard.append(img,accessible);page.replaceChildren(artboard);
+ if(index===pages.length-1){
+  const c=document.createElement('a');c.className='certificate-link';
+  c.href='https://escp.eu/executive-education/online-certificate-programmes';c.target='_blank';c.rel='noopener noreferrer';
+  c.setAttribute('aria-label','Discover ESCP online certificates (opens in a new tab)');
+  c.title='Discover ESCP online certificates';place(c,[8.0151, 90.1681, 47.405, 5.7144]);artboard.append(c);
+ }
+ entry.jumps.forEach(o=>{const a=document.createElement('a');a.className='jump';a.href='#page-'+o.page;a.textContent='Go to '+o.label;place(a,o.rect);
+ a.addEventListener('click',e=>{e.preventDefault();openChapter(o.page-1);});artboard.append(a);});
+ for(const f of entry.fields){
+  const id=(index+1)+'-'+f.key,input=document.createElement(f.multi?'textarea':'input');if(!f.multi)input.type='text';input.className='entry';input.setAttribute('aria-label',f.label);
+  const rect=[...f.rect];
+  if(f.multi){
+   const hint=document.createElement('p'),save=document.createElement('strong');
+   hint.id='reflection-note-'+id;hint.className='reflection-note';save.textContent='Save reflection';
+   input.setAttribute('aria-describedby',hint.id);
+   if(f.key==='reflection'){
+    hint.classList.add('reflection-note-main');
+    hint.append('No word limit. Select ',save,' to download your answer as a PDF later.');
+    page.append(hint);
+   }else{
+    const first=document.createElement('span'),second=document.createElement('span');
+    first.textContent='No word limit.';second.append(save,' for PDF.');hint.append(first,second);
+    if(rect[1]>70)rect[3]=4.0;
+    [hint.style.left,hint.style.top,hint.style.width]=[rect[0],rect[1]+rect[3]+.3,rect[2]].map(n=>n+'%');
+    artboard.append(hint);
+   }
+  }
+  place(input,rect);bindAnswer(input,f);artboard.append(input);
+ }
+ announcePage();
+}
+function openChapter(i){
+ if(compactSidebar.matches)$('rail').open=false;
+ goFromFooter(i);
+}
+function sidebarLink(i,text){
+ const link=document.createElement('button');
+ link.type='button';link.textContent=text;link.dataset.pageIndex=String(i);
+ link.addEventListener('click',()=>openChapter(i));
+ return link;
+}
+for(const [start,label] of sections){
+ const n=chapterNumbers[start];
+ if(!n){$('sections').append(sidebarLink(start,label));continue;}
+ const group=document.createElement('details'),head=document.createElement('summary'),links=document.createElement('div');
+ group.className='module-group';group.dataset.module=String(n[0]);
+ head.textContent=label;links.className='chapter-links';
+ for(const [i,chapter] of chapterNumbers.entries()){
+  if(chapter?.[0]===n[0])links.append(sidebarLink(i,'Chapter '+chapter[1]+' · '+pages[i].title));
+ }
+ group.append(head,links);$('sections').append(group);
+}
+$('sections').append(sidebarLink(pages.length-1,'Thank you'));
+$('rail').open=!compactSidebar.matches;
+compactSidebar.addEventListener('change',()=>{$('rail').open=!compactSidebar.matches;});
+function goFromFooter(i){
+ if(!valid(i))return;go(i);
+ $('chapterLabel').focus({preventScroll:true});$('chapterLabel').scrollIntoView({block:'start'});
+}
+$('prev').addEventListener('click',()=>goFromFooter(index-1));$('next').addEventListener('click',()=>goFromFooter(index+1));
+$('bookmark').addEventListener('click',()=>{bookmark=bookmark===index?null:index;controls();persist();saveStatus();});
+$('resume').addEventListener('click',()=>{if(bookmark!==null)go(bookmark);});
+$('zoom').addEventListener('click',()=>{$('page').classList.toggle('zoom');$('viewport').scrollLeft=0;controls()});
+const isEditor=e=>e&&e.closest&&e.closest('input,textarea,select,button,a,[contenteditable="true"]');
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||isEditor(e.target))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));}});
+const viewport=$('viewport');
+viewport.addEventListener('touchstart',e=>{touch=null;if(e.touches.length!==1||isEditor(e.target)||viewport.classList.contains('is-zoom'))return;touch={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+viewport.addEventListener('touchcancel',()=>touch=null,{passive:true});
+viewport.addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)go(index+(dx<0?1:-1));},{passive:true});
+$('saveReflection').addEventListener('click',saveCurrent);
+window.addEventListener('beforeunload',event=>{
+ if(Object.keys(drafts).length){event.preventDefault();event.returnValue=true;}
+});
+const exportTakeaways=[[],[],[{"text":"People experience a transformation through changes to their daily work. Ask which habits and assumptions the project will challenge.","bullet":true},{"text":"Lewin’s model helps explain how people leave old routines and establish new ones. Kotter’s eight steps help leaders organise support and sustain momentum.","bullet":true}],[{"text":"A change in one team can affect another team’s workload. Trace those effects until you see how the organisation reinforces its existing habits.","bullet":true},{"text":"A small adjustment works when the rules still serve the goal. When the same problem keeps returning, examine the rules themselves.","bullet":true}],[{"text":"Choose a behaviour that should predict a business result. Work with data specialists to check whether the relationship holds over time.","bullet":true},{"text":"Combine regular employee feedback with usage data. Agree with managers on which signals call for a change in the rollout.","bullet":true}],[{"text":"State a testable assumption about adoption. For example, a shorter review process might make staff more willing to try an AI assistant.","bullet":true},{"text":"Introduce the smallest change that tests the assumption. Use actual behaviour to decide whether to continue, adjust or restart.","bullet":true}],[{"text":"People keep using a new practice when they see how it improves performance and when the organisation rewards it.","bullet":true},{"text":"Use early wins to support deeper changes. Review how recruitment, promotion and development reinforce the habits you want to keep.","bullet":true}],[{"text":"An invention creates economic value when organisations find ways to use it. Researchers, firms and institutions all influence that process.","bullet":true},{"text":"Technologies can converge or displace existing methods. Look at how a new component changes the wider system and who benefits.","bullet":true}],[{"text":"Early experimentation gives way to more stable designs as technologies mature. Different users adopt at different speeds and need different evidence.","bullet":true},{"text":"Public enthusiasm can rise faster than practical value. Check whether people keep using a tool once the novelty fades.","bullet":true}],[{"text":"Technology Readiness Levels range from 1 to 9. They describe the maturity of a component and leave questions about integration open.","bullet":true},{"text":"Research can take years to reach a market. Clusters of firms and research partners can shorten that journey by sharing knowledge and skills.","bullet":true}],[{"text":"A technology’s value depends on how a firm combines it with existing assets and skills. Competitors may have access to the same tool.","bullet":true},{"text":"When disruption threatens an existing business, compare the consequences of changing markets, redesigning the business model or exiting.","bullet":true}],[{"text":"Risk involves outcomes whose probabilities we can estimate. Under uncertainty, we may struggle to identify the outcomes themselves.","bullet":true},{"text":"Separate uncertainty about what will happen from uncertainty about its effects and how to respond. Each calls for different information.","bullet":true}],[{"text":"Under pressure, people often rely on quick judgements. The way someone frames a decision can change how risky the options feel.","bullet":true},{"text":"Pause to name the assumption behind your first reaction. Describe the same situation from another perspective before you commit.","bullet":true}],[{"text":"Scenario planning tests a strategy against several plausible futures. Dynamic capabilities help a team notice a shift, seize an opportunity and reorganise.","bullet":true},{"text":"Effectuation starts with the resources and relationships already available. Choose an experiment whose potential loss you can afford.","bullet":true}],[{"text":"Start with a business outcome such as shorter customer waiting times. Explain how better service could affect costs or willingness to pay.","bullet":true},{"text":"Look for frequent tasks where AI could make a measurable difference. Check whether your organisation has distinctive data or skills to support the idea.","bullet":true}],[{"text":"Compare what the proposed use case needs with the skills, infrastructure and resources you already have.","bullet":true},{"text":"Decide which gaps require internal development and where partners can help. Protect the capabilities that give you a lasting advantage.","bullet":true}],[{"text":"Trace the data your AI initiative needs from collection to use. Assign responsibility for quality, access, retention and disposal.","bullet":true},{"text":"Data cleaning and common definitions help teams interpret results consistently. Match the analysis to the decision a person needs to make.","bullet":true}],[{"text":"A focused automation pilot can demonstrate value quickly. Expanding it across teams requires shared infrastructure and people who can maintain it.","bullet":true},{"text":"Use pilot results to decide which capabilities deserve investment across the organisation. Identify what will break when usage grows.","bullet":true}],[{"text":"Tie each investment to a business goal and an expected benefit. Include the ongoing cost of operating the tool and helping people use it.","bullet":true},{"text":"Stage funding around evidence. A review point lets sponsors compare what the team has learned with the cost of the next phase.","bullet":true}],[{"text":"AI can affect people differently across groups and settings. Examine how data choices and model errors could create unfair outcomes.","bullet":true},{"text":"For decisions with serious consequences, define who reviews the output and how someone can challenge it. Document the reasoning behind those safeguards.","bullet":true}],[{"text":"Identify who gains from the tool and whose work becomes harder. Invite both groups to shape the rollout.","bullet":true},{"text":"Managers can make learning part of daily work by giving staff a real task to practise and time to discuss errors with colleagues.","bullet":true}],[{"text":"Connect each business goal to a use case, the data it needs and the people who will operate it. Identify gaps before committing to scale.","bullet":true},{"text":"Review funding and responsible use alongside adoption. Decide who will act if the pilot performs well technically but fails to improve work.","bullet":true}],[{"text":"Technology can evolve faster than an organisation can respond. People may have to learn a tool while their roles are still changing.","bullet":true},{"text":"Identify where that gap is largest. Give people a clear near-term decision and explain which questions remain open.","bullet":true}],[{"text":"Resistance can reveal risks that the project team has missed. Ask people what they expect to lose or what might become harder.","bullet":true},{"text":"Give affected employees a role in shaping the response. Show them which part of the plan changed because of their input.","bullet":true}],[{"text":"Effective leadership depends on the situation. A team facing a deadline may need direction, while a team exploring a new problem may need room to experiment.","bullet":true},{"text":"Small, repeated actions build trust. Explain a decision, invite questions and return when you promised an update.","bullet":true}],[{"text":"Compare the speed of new demands with the time teams need to absorb them. A growing gap can signal that existing processes are too rigid.","bullet":true},{"text":"Short review cycles and rolling budgets let teams adjust as evidence changes. Give colleagues across functions a way to resolve dependencies together.","bullet":true}],[{"text":"In her conversation with Pamela Chin Foo, the interviewer asks why digital transformations fail and how leaders can respond to resistance.","bullet":true},{"text":"A digital service can look effortless to users while requiring substantial changes from the people who operate it. Include that work in your plan.","bullet":true}],[{"text":"Choose a real organisation and an AI or data opportunity. Describe the business problem, who faces it and what successful adoption would look like.","bullet":true},{"text":"Use evidence to explain the starting point. Define the scope and make assumptions about capabilities, culture and constraints explicit.","bullet":true},{"text":"Explain how the organisation will make decisions, resolve disagreements and move from an experiment to routine use. Identify who owns each step.","bullet":true},{"text":"Map stakeholders and tailor communication, training and incentives to each group. Show how managers will address resistance over time.","bullet":true},{"text":"Set milestones and decision points. Track delivery, adoption and business impact separately. Explain how you will test, scale and sustain the change.","bullet":true},{"text":"Submit an individual PDF of 5 to 10 pages, excluding the introduction, references and appendices. Use 12 pt Times New Roman with 1.5 spacing. Include your name, project title and submission date on the title page.","bullet":true}],[]];
+function savedEntries(){
+ return pages.flatMap((p,i)=>{
+  const answers=p.fields.flatMap(f=>{
+   const v=notes[idFor(i,f)];
+   return typeof v==='string'&&v.trim()?[{label:f.label,value:v.trim()}]:[];
+  });
+  return answers.length?[{number:i+1,title:titleFor(i),answers,takeaways:exportTakeaways[i]}]:[];
+ });
+}
+function createLearningPDF(entries){
+ const sheetW=595,sheetH=842,scale=2,left=50,right=545,bottom=775, art=[];
+ let cv,ctx,y,pageNo=0;
+ function newPage(){
+  if(cv)finish();
+  cv=document.createElement('canvas');cv.width=sheetW*scale;cv.height=sheetH*scale;ctx=cv.getContext('2d',{alpha:false});
+  if(!ctx)throw Error('Canvas unavailable');
+  ctx.scale(scale,scale);ctx.textBaseline='top';
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,sheetW,sheetH);
+  ctx.fillStyle='#180b45';ctx.fillRect(0,0,sheetW,116);
+  ctx.fillStyle='#f0cb6e';ctx.fillRect(left,28,44,3);ctx.font='700 11px sans-serif';ctx.fillText('CHANGE MANAGEMENT WITH AI',left,39);
+  ctx.fillStyle='#fff';ctx.font='700 29px sans-serif';ctx.fillText('My saved learning',left,57);
+  ctx.fillStyle='#e7dff8';ctx.font='12px sans-serif';ctx.fillText('Chapter takeaways and private reflections',left,94);
+  y=145;pageNo++;
+ }
+ function finish(){
+  ctx.fillStyle='#d9d3e8';ctx.fillRect(left,796,right-left,1);ctx.fillStyle='#5b5270';ctx.font='10px sans-serif';ctx.fillText('Learning Playbook  |  Personal copy',left,809);
+  ctx.textAlign='right';ctx.fillText(String(pageNo),right,809);ctx.textAlign='left';
+  const raw=atob(cv.toDataURL('image/jpeg',.88).split(',')[1]);art.push(Uint8Array.from(raw,c=>c.charCodeAt(0)));
+ }
+ function splitRows(input,font){
+  ctx.font=font;const rows=[], max=right-left;
+  for(const para of input.replace(/\r/g,'').split('\n')){
+   if(!para.trim()){rows.push('');continue;}
+   let line='';
+   for(const chunk of para.match(/\S+|\s+/gu)||[]){
+    if(ctx.measureText(line+chunk).width<=max){if(line||chunk.trim())line+=chunk;continue;}
+    if(line.trim())rows.push(line.trimEnd()); line='';
+    if(!chunk.trim())continue;
+    for(const c of Array.from(chunk)){
+     if(line&&ctx.measureText(line+c).width>max){rows.push(line);line='';}line+=c;
+    }
+   }
+   if(line)rows.push(line.trimEnd());
+  }return rows;
+ }
+ function row(t,font,color,step){
+  if(y+step>bottom)newPage();
+  ctx.font=font;ctx.fillStyle=color;ctx.fillText(t,left,y);y+=step;
+ }
+ newPage();
+ for(const e of entries){
+  if(y+120>bottom)newPage();
+  if(y>145){ctx.fillStyle='#ddd6ed';ctx.fillRect(left,y-5,right-left,1);y+=15;}
+  for(const t of splitRows(e.title,'700 17px sans-serif'))row(t,'700 17px sans-serif','#3d1a76',23);
+  y+=4;
+  if(e.takeaways.length){
+   row('Key takeaways','700 12px sans-serif','#542a9a',18);
+   for(const t of e.takeaways){
+    const text=(t.bullet?'•  ':'')+t.text;
+    const font='12px sans-serif';
+    for(const line of splitRows(text,font))row(line,font,'#2b2940',16);
+    y+=5;
+   }
+   y+=8;
+  }
+  if(y+60>bottom)newPage();
+  row('Saved reflections','700 12px sans-serif','#542a9a',18);
+  for(const ans of e.answers){
+   if(y+55>bottom)newPage();
+   for(const t of splitRows(ans.label,'700 13px sans-serif'))row(t,'700 13px sans-serif','#211545',18);
+   y+=4;
+   for(const t of splitRows(ans.value,'14px sans-serif'))row(t,'14px sans-serif','#2b2940',19);
+   y+=13;
+  }
+  y+=7;
+ }
+ finish();
+ const encoder=new TextEncoder(), chunks=[], offsets=[0];let cursor=0;
+ function put(a){const b=typeof a==='string'?encoder.encode(a):a;chunks.push(b);cursor+=b.length;}
+ function obj(n,body,bin){offsets[n]=cursor;put(n+' 0 obj\n'+body);if(bin){put('\nstream\n');put(bin);put('\nendstream');}put('\nendobj\n');}
+ put('%PDF-1.4\n');put(Uint8Array.from([37,226,227,207,211,10]));
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Count '+art.length+' /Kids ['+art.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+ for(const [i,img] of art.entries()){
+  const p=3+i*3,c=p+1,x=p+2, body=encoder.encode('q\n'+sheetW+' 0 0 '+sheetH+' 0 0 cm\n/Art Do\nQ');
+  obj(p,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+sheetW+' '+sheetH+'] /Resources << /XObject << /Art '+x+' 0 R >> >> /Contents '+c+' 0 R >>');
+  obj(c,'<< /Length '+body.length+' >>',body);
+  obj(x,'<< /Type /XObject /Subtype /Image /Width '+(sheetW*scale)+' /Height '+(sheetH*scale)+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>',img);
+ }
+ const xref=cursor;put('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+ for(let i=1;i<offsets.length;i++)put(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+ put('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+ return new Blob(chunks,{type:'application/pdf'});
+}
+$('downloadPdf').addEventListener('click',()=>{
+ const entries=savedEntries();
+ if(!entries.length){feedback='Save a reflection first, then download your PDF.';saveStatus();return;}
+ try{
+  const url=URL.createObjectURL(createLearningPDF(entries)),link=document.createElement('a');
+  link.href=url;link.download='CMAI-My-Saved-Learning.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),12000);
+  feedback=Object.keys(drafts).length?'PDF downloaded. Unsaved changes were not included.':'PDF downloaded with saved answers and matching chapter takeaways.';saveStatus();
+ }catch{feedback='Could not create the PDF. Your saved answers are unchanged.';saveStatus();}
+});
+
+render();persist();saveStatus();
+</script></body></html>
